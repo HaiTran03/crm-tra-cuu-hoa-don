@@ -4,127 +4,197 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CRM – Lịch sử hóa đơn/biên lai (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--o1:#f39232;--o2:#e8455c;--or:#f07b2b;--bg:#f2f3f5;--card:#fff;--line:#d9dce1;--tx:#2b2f36;--mut:#6b7280;--chip:#fff3e8;--new:#7030a0}
+:root{--or:#f26b21;--orl:#fde3cf;--line:#c8c8c8;--line2:#e0e0e0;--tx:#212121;--mut:#757575;--new:#7030a0}
 *{box-sizing:border-box}
-body{margin:0;font-family:Roboto,Arial,sans-serif;font-size:14px;color:var(--tx);background:var(--bg)}
-header{height:56px;background:linear-gradient(90deg,var(--o1),var(--o2));display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff}
-.logo{font-weight:700;font-style:italic;font-size:24px;letter-spacing:.5px}
-.user{background:rgba(255,255,255,.2);border-radius:16px;padding:4px 12px;font-size:13px}
-.wrap{display:flex;min-height:calc(100vh - 56px)}
-aside{width:250px;background:#fff;border-right:1px solid var(--line);padding:8px 0;flex-shrink:0}
-aside div{padding:10px 20px;color:#333}
-aside .grp{color:var(--or);font-weight:500}
-aside .act{background:#f5f5f5;color:var(--or)}
-main{flex:1;padding:16px;min-width:0}
-.crumb{font-size:13px;color:#444;margin-bottom:12px}
-.card{background:var(--card);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:16px;margin-bottom:16px}
-.row{display:flex;gap:16px;flex-wrap:wrap}
-.f{flex:1 1 220px;display:flex;flex-direction:column;position:relative}
-.f label{font-size:11px;color:var(--mut);position:absolute;top:-7px;left:10px;background:#fff;padding:0 4px}
-.f label .req{color:#e53935}
-input,select{height:40px;border:1px solid var(--line);border-radius:4px;padding:0 10px;font-size:14px;background:#fff;color:var(--tx)}
-.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
-.tab{padding:12px 18px;white-space:nowrap;color:#333;cursor:default}
-.tab.on{background:#fde9d8;color:var(--or);border-bottom:2px solid var(--or);font-weight:500}
-.tab.old{color:#aaa;text-decoration:line-through}
-.btns{display:flex;gap:12px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-button{height:40px;padding:0 20px;border:0;border-radius:20px;background:#fde3cc;color:#333;font-size:15px;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.15)}
-button.pri{background:var(--or);color:#fff}
-h3{font-size:15px;font-weight:500;margin:0 0 12px}
-h3 span{color:var(--or)}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:1500px;font-size:13px}
-th,td{border:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-th{background:#f7f7f8;font-weight:500;white-space:nowrap}
-td.num{text-align:right}
-.b{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;white-space:nowrap}
-.b.hd{background:#e3f0ff;color:#1565c0}.b.bl{background:#e8f5e9;color:#2e7d32}
-.b.ok{background:#e8f5e9;color:#2e7d32}.b.no{background:#fff3e0;color:#ef6c00}.b.rep{background:#fce4ec;color:#c2185b}
-.new{color:var(--new);font-weight:500}
-.ico{cursor:pointer;margin-right:6px}
-.pg{display:flex;justify-content:flex-end;gap:16px;align-items:center;margin-top:10px;font-size:12px;color:var(--mut)}
-.note{border-left:3px solid var(--new);background:#f6f0fb;padding:10px 12px;font-size:13px;margin-bottom:16px}
+body{margin:0;font-family:Roboto,Arial,sans-serif;font-size:14px;color:var(--tx);background:#eeeeee}
+header{height:56px;background:linear-gradient(90deg,#f28a2e 0%,#ee5a46 55%,#e6405a 100%);display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 8px;color:#fff;position:sticky;top:0;z-index:5}
+.hl{display:flex;align-items:center;gap:12px}
+.burger{width:26px;height:18px;display:flex;flex-direction:column;justify-content:space-between}
+.burger i{display:block;height:2px;background:#fff;border-radius:1px}
+.logo{font-weight:700;font-style:italic;font-size:26px;letter-spacing:.3px;display:flex;align-items:center}
+.logo b{display:inline-block;width:0;height:0;border-top:16px solid transparent;border-bottom:16px solid transparent;border-left:14px solid #fff;margin-left:2px;opacity:.95}
+.hr{display:flex;align-items:center;gap:8px}
+.star{width:30px;height:30px;border-radius:50%;background:#fff;color:#e53935;display:flex;align-items:center;justify-content:center;font-size:16px}
+.usr{display:flex;align-items:center;gap:6px;border:2px solid #fff;border-radius:18px;padding:2px 10px 2px 2px;font-size:13px}
+.av{width:26px;height:26px;border-radius:50%;background:#fff;color:#4caf50;display:flex;align-items:center;justify-content:center;font-size:14px}
+.wrap{display:flex}
+aside{width:262px;background:#fff;flex-shrink:0;min-height:calc(100vh - 56px);font-size:14.5px}
+.mi{display:flex;align-items:center;gap:14px;padding:11px 14px;color:#333}
+.mi .ic{width:22px;height:22px;border:1.6px solid #777;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#777}
+.mi.grp{color:var(--or);background:#fafafa}.mi.grp .ic{border-color:#b39ddb;color:#b39ddb;border-radius:4px}
+.mi .car{margin-left:auto;font-size:10px}
+.sub{padding:11px 14px 11px 36px;color:#333}
+.sub.on{background:#f5f5f5;color:var(--or)}
+main{flex:1;min-width:0;padding:12px 14px}
+.crumb{font-size:13px;color:#333;margin:6px 0 14px}
+.panel{background:#fff;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin-bottom:14px}
+.ph{display:flex;justify-content:space-between;padding:18px 20px 10px;font-size:14px;color:#333;letter-spacing:.2px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 18px;padding:8px 20px 0}
+.fld{position:relative;height:40px;border:1px solid var(--line);border-radius:4px;background:#fff;display:flex;align-items:center;padding:0 10px;color:#757575;font-size:14.5px}
+.fld.has{color:var(--tx)}
+.fld .lb{position:absolute;top:-8px;left:8px;background:#fff;padding:0 3px;font-size:10.5px;color:#757575;line-height:14px}
+.fld .lb.req::after{content:" *";color:#e53935}
+.fld input,.fld select{border:0;outline:0;width:100%;height:100%;font:inherit;color:inherit;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer}
+.fld input{cursor:text}
+.fld .caret{position:absolute;right:12px;top:17px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #666;pointer-events:none}
+.fld .cal{position:absolute;right:10px;top:9px;width:16px;height:17px;border:1.6px solid #666;border-radius:2px;pointer-events:none}
+.fld .cal::before{content:"";position:absolute;left:-1.6px;right:-1.6px;top:3px;border-top:1.6px solid #666}
+.fld.new{border-color:#b799d1}.fld.new .lb{color:var(--new)}
+.srow{display:flex;justify-content:flex-end;align-items:center;gap:22px;padding:14px 20px 16px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#333}
+.chk i{width:15px;height:15px;border:1.5px solid #666;border-radius:2px;display:inline-block}
+.btn{height:40px;min-width:120px;padding:0 22px;border:0;border-radius:20px;background:var(--orl);color:#333;font:500 16px Roboto,Arial;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.btn:hover{background:#fbd3b3}
+.cols{display:flex;gap:14px;align-items:flex-start}
+.cust{width:388px;flex-shrink:0;padding:14px 14px 20px}
+.cust h4{margin:0 0 6px;text-align:center;font-weight:400;font-size:17px;letter-spacing:.3px;padding-bottom:8px;border-bottom:1px solid #9e9e9e}
+.ti{display:flex;align-items:center;gap:6px;padding:7px 0;font-size:13px;font-weight:500;color:#212121}
+.ti .pm{width:18px;height:18px;border:1.3px solid #555;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;color:#555}
+.ti .pi{width:18px;height:18px;border-radius:50%;border:1.3px solid #555;position:relative;flex-shrink:0}
+.ti .pi::after{content:"";position:absolute;left:4px;top:3px;width:7px;height:7px;border:1.3px solid #555;border-radius:50%}
+.ti.c{padding-left:30px;color:var(--or);font-weight:400}
+.ti.l2{padding-left:30px}
+.ti.l3{padding-left:30px}
+.right{flex:1;min-width:0;padding:0}
+.tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line2)}
+.tabs .ar{width:26px;display:flex;align-items:center;justify-content:center;color:#888;font-size:16px}
+.tl{display:flex;overflow:hidden;flex:1}
+.tab{padding:14px 20px;white-space:nowrap;font-size:13.5px;color:#212121}
+.tab.on{background:var(--orl);color:var(--or);border-bottom:2px solid var(--or)}
+.tab.new{color:var(--new)}
+.fbox{padding:18px 18px 18px;border-bottom:1px solid var(--line2)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px}
+.bgrp{display:flex;gap:14px;align-items:center}
+.res{padding:24px 14px 14px}
+.res h5{margin:0 0 12px;font-weight:400;font-size:14.5px;color:#212121}
+.res h5 span{color:var(--or)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1180px;font-size:13.5px}
+th{border:1px solid var(--line2);padding:9px 7px;font-weight:500;color:#424242;text-align:left;white-space:nowrap;background:#fff}
+th.new{color:var(--new)}
+td{border:1px solid var(--line2);padding:9px 7px;color:#212121;vertical-align:middle}
+td.n{text-align:right}
+td.empty{text-align:center;font-weight:500}
+.eye{display:inline-block;width:18px;height:12px;border:1.6px solid #616161;border-radius:50%/60%;position:relative;cursor:pointer;margin-right:8px;vertical-align:middle}
+.eye::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:5px;border-radius:50%;background:#616161}
+.dl{display:inline-block;font-size:15px;color:#616161;cursor:pointer;vertical-align:middle}
+.pager{display:flex;justify-content:flex-end;align-items:center;gap:26px;padding:16px 4px 6px;font-size:11.5px;color:#424242}
+.pager .ps{display:flex;align-items:center;gap:10px}
+.pager .ps b{font-weight:400;border-bottom:1px solid #757575;padding:0 18px 1px 2px;position:relative}
+.pager .ps b::after{content:"";position:absolute;right:2px;top:5px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid #555}
+.pager .nav{display:flex;gap:22px;font-size:17px;color:#9e9e9e;letter-spacing:-1px}
+.note{margin:0 0 12px;border-left:3px solid var(--new);background:#f6f0fb;padding:8px 12px;font-size:12.5px;color:#333}
 .note b{color:var(--new)}
-.empty{text-align:center;font-weight:500;padding:14px}
-@media (max-width:900px){aside{display:none}}
+@media (max-width:1300px){.cust{display:none}}
+@media (max-width:900px){aside{display:none}.fgrid,.grid3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="logo">ePass</div><div class="user">vdtc_test</div></header>
+<header>
+ <div class="hl"><div class="burger"><i></i><i></i><i></i></div><div class="logo">ePass<b></b></div></div>
+ <div class="hr"><div class="star">★</div><div class="usr"><span class="av">☺</span>vdtc_test ▾</div></div>
+</header>
 <div class="wrap">
 <aside>
- <div>Đăng ký dịch vụ</div><div class="grp">Quản lý khách hàng</div>
- <div>Đăng ký khách hàng</div><div class="act">Tra cứu thông tin</div><div>Thay đổi thông tin</div>
- <div>Mua vé tháng quý</div><div>Quản lý hợp đồng</div><div>Quản lý hồ sơ</div>
+ <div class="mi"><span class="ic">›</span>Đăng ký dịch vụ</div>
+ <div class="mi grp"><span class="ic">◍</span>Quản lý khách hàng<span class="car">▲</span></div>
+ <div class="sub">Đăng ký khách hàng</div>
+ <div class="sub">Liên kết tài khoản thanh toán</div>
+ <div class="sub">Quản lý danh sách hợp đồng đặc thù</div>
+ <div class="sub on">Tra cứu thông tin</div>
+ <div class="sub">Thay đổi thông tin</div>
+ <div class="sub">Mua vé tháng quý</div>
+ <div class="sub">Dán lại thẻ/Đổi biển xe</div>
+ <div class="sub">Chuyển chủ quyền PT</div>
+ <div class="sub">Thay đổi GHTĐ, hủy vé không hoàn tiền</div>
+ <div class="sub">Hủy vé có hoàn tiền</div>
+ <div class="sub">Điều chỉnh thông tin vé</div>
+ <div class="sub">Đổi mật khẩu theo File</div>
+ <div class="mi"><span class="ic">▭</span>Quản lý hợp đồng<span class="car">▼</span></div>
+ <div class="mi"><span class="ic">▭</span>Quản lý hồ sơ<span class="car">▼</span></div>
+ <div class="mi"><span class="ic">$</span>Quản lý chính sách, gói giá<span class="car">▼</span></div>
+ <div class="mi"><span class="ic">⌕</span>Tra cứu thông tin<span class="car">▼</span></div>
 </aside>
 <main>
- <div class="crumb">Trang chủ › Quản lý khách hàng › Tra cứu thông tin › Hợp đồng V002754369</div>
- <div class="note"><b>Mockup:</b> gộp tab "Lịch sử hóa đơn" và "Lịch sử biên lai" thành một tab <b>Lịch sử hóa đơn/biên lai</b> ở cấp hợp đồng, bổ sung <b>hóa đơn dịch vụ sân bay và bãi đỗ</b> (hiện phải vào lịch sử từng xe). Phần màu tím là phần mới. Dữ liệu là dữ liệu giả.</div>
- <div class="card" style="padding:0">
-  <div class="tabs">
-   <div class="tab">Thông tin hợp đồng</div><div class="tab">Danh sách phương tiện</div><div class="tab">Hồ sơ đính kèm</div>
-   <div class="tab">Lịch sử tác động</div><div class="tab">Lịch sử tài khoản</div>
-   <div class="tab on">Lịch sử hóa đơn/biên lai</div>
-   <div class="tab old" title="Gộp vào tab Lịch sử hóa đơn/biên lai">Lịch sử hóa đơn</div>
-   <div class="tab old" title="Gộp vào tab Lịch sử hóa đơn/biên lai">Lịch sử biên lai</div>
-   <div class="tab">Cảnh báo vi phạm</div>
+ <div class="crumb">Trang Chủ &gt; Quản Lý Khách Hàng &gt; Tra Cứu Thông Tin</div>
+ <div class="note"><b>Mockup:</b> gộp tab "Lịch sử hóa đơn" và "Lịch sử biên lai" thành tab <b>Lịch sử hóa đơn/biên lai</b>, bổ sung hóa đơn <b>Dịch vụ thu phí sân bay</b> và <b>Dịch vụ thu phí điểm đỗ</b>. Chữ tím là phần mới. Dữ liệu giả.</div>
+ <div class="panel">
+  <div class="ph"><span>ĐIỀU KIỆN TÌM KIẾM</span><span style="color:#999">︿</span></div>
+  <div class="grid3">
+   <div class="fld">Số hợp đồng</div><div class="fld">Biển số xe</div><div class="fld">Điện thoại</div>
   </div>
-  <div style="padding:20px 16px 16px">
-   <div class="row" style="margin-bottom:16px">
-    <div class="f"><label>Ngày phát hành <span class="req">*</span></label><input id="fDate" value="01/11/2026 – 30/11/2026"></div>
-    <div class="f"><label>Số hóa đơn/biên lai</label><input id="fNo" placeholder="Số hóa đơn/biên lai"></div>
-    <div class="f"><label>Biển số xe</label><input id="fPlate" placeholder="Biển số xe"></div>
-   </div>
-   <div class="row" style="margin-bottom:16px">
-    <div class="f"><label class="new">Loại chứng từ</label><select id="fDoc"><option value="">Tất cả</option><option>Hóa đơn</option><option>Biên lai</option></select></div>
-    <div class="f"><label>Loại giao dịch</label><select id="fType"><option value="">Tất cả</option><option>Xe qua trạm kín</option><option>Xe qua trạm mở</option><option>Vé tháng/quý</option><option>Đăng ký/gia hạn SMS</option><option class="new">Dịch vụ sân bay</option><option class="new">Dịch vụ bãi đỗ</option></select></div>
-    <div class="f"><label>Trạng thái</label><select id="fSt"><option value="">Tất cả</option><option>Đã phát hành</option><option>Chưa phát hành</option><option>Đã bị thay thế</option></select></div>
-   </div>
-   <div class="row">
-    <div class="f"><label class="new">Trạm/điểm đỗ</label><select id="fSta"><option value="">Tất cả</option></select></div>
-    <div class="f" style="visibility:hidden"></div><div class="f" style="visibility:hidden"></div>
-   </div>
-   <div class="btns"><button class="pri" onclick="render()">Tìm kiếm</button><button onclick="alert('Xuất bảng kê Excel theo điều kiện tìm kiếm')">Xuất Excel</button></div>
-  </div>
+  <div class="srow"><span class="chk"><i></i>TRA CỨU NÂNG CAO</span><button class="btn">Tìm kiếm</button></div>
  </div>
- <div class="card">
-  <h3>LỊCH SỬ HÓA ĐƠN/BIÊN LAI <span id="cnt">(0)</span></h3>
-  <div class="tbl"><table>
-   <thead><tr><th>STT</th><th class="new">Loại chứng từ</th><th>Ký hiệu</th><th>Số HĐ/BL</th><th>Loại hóa đơn</th><th>Loại giao dịch</th><th>HĐ/BL bị thay thế</th><th>Ngày phát hành</th><th>Biển số</th><th>Trạm/điểm đỗ</th><th>Số tiền (VNĐ)</th><th>Trạng thái</th><th>Số dư trước (VNĐ)</th><th>Số dư sau (VNĐ)</th><th>Xem/Tải</th></tr></thead>
-   <tbody id="tb"></tbody>
-  </table></div>
-  <div class="pg"><span>Số bản ghi trên trang 10</span><span id="pgi"></span></div>
+ <div class="cols">
+  <div class="panel cust">
+   <h4>DANH SÁCH KHÁCH HÀNG</h4>
+   <div class="ti"><span class="pm">−</span><span class="pi"></span>DUCNM DAU NOI TEST</div>
+   <div class="ti l2"><span class="pm">+</span>🗎 <span style="color:var(--or);font-weight:400">V002754369</span></div>
+   <div class="ti l3"><span class="pi"></span>Com</div>
+   <div class="ti l3"><span class="pi"></span>Com dev</div>
+   <div class="ti l3"><span class="pi"></span>NGUYỄN THỊ GIANG</div>
+   <div class="ti"><span class="pm">+</span><span class="pi"></span>Test</div>
+   <div class="ti"><span class="pm">+</span><span class="pi"></span>aaa</div>
+   <div class="ti l3"><span class="pi"></span>test app</div>
+   <div class="ti l3"><span class="pi"></span>Test app dev</div>
+   <div class="ti"><span class="pm">+</span><span class="pi"></span>DUC TESTER (KHÔNG DÙNG)</div>
+   <div class="ti l3"><span class="pi"></span>DUCNM AUTO (KHÔNG DÙNG)</div>
+   <div class="ti l3"><span class="pi"></span>DUCNM AUTO (KHÔNG DÙNG)</div>
+   <div class="ti l3"><span class="pi"></span>HungTestAuto</div>
+  </div>
+  <div class="panel right">
+   <div class="tabs"><span class="ar">‹</span><div class="tl">
+    <div class="tab">Thông tin hợp đồng</div><div class="tab">Danh sách phương tiện</div><div class="tab">Hồ sơ đính kèm</div><div class="tab">Lịch sử tác động</div><div class="tab">Lịch sử tài khoản</div>
+    <div class="tab on">Lịch sử hóa đơn/biên lai</div><div class="tab">Cảnh báo vi phạm</div>
+   </div><span class="ar">›</span></div>
+   <div class="fbox"><div class="fgrid">
+    <div class="fld has"><span class="lb req">Ngày tạo hóa đơn</span><input value="01/11/2026 – 30/11/2026"><span class="cal"></span></div>
+    <div class="fld"><input id="fNo" placeholder="Số hóa đơn"></div>
+    <div class="fld"><input id="fPlate" placeholder="Biển số xe"></div>
+    <div class="fld new" id="wDoc"><span class="lb">Loại chứng từ</span><select id="fDoc"><option value="">Tất cả</option><option>Hóa đơn</option><option>Biên lai</option></select><span class="caret"></span></div>
+    <div class="fld" id="wSt"><select id="fSt"><option value="">Trạng thái hóa đơn</option><option>Đã phát hành</option><option>Chưa phát hành</option></select><span class="caret"></span></div>
+    <div class="fld" id="wType"><select id="fType"><option value="">Loại giao dịch</option><option>Xe qua trạm kín</option><option>Xe qua trạm mở</option><option>Vé tháng/quý</option><option>Đăng ký/ gia hạn SMS</option><option>Dịch vụ thu phí sân bay</option><option>Dịch vụ thu phí điểm đỗ</option></select><span class="caret"></span></div>
+    <div class="fld" id="wIn"><select id="fIn"><option value="">Trạm vào</option></select><span class="caret"></span></div>
+    <div class="fld" id="wOut"><select id="fOut"><option value="">Trạm ra</option></select><span class="caret"></span></div>
+    <div class="bgrp"><button class="btn" onclick="render()">Tìm kiếm</button><button class="btn" onclick="alert('Xuất bảng kê Excel theo điều kiện tìm kiếm')">Xuất Excel</button></div>
+   </div></div>
+   <div class="res">
+    <h5>LỊCH SỬ HÓA ĐƠN/BIÊN LAI <span id="cnt">(0)</span></h5>
+    <div class="tw"><table>
+     <thead><tr><th>STT</th><th class="new">Loại chứng từ</th><th>Ký hiệu HĐ</th><th>Mã HĐ</th><th>Loại hóa đơn</th><th>Loại giao dịch</th><th>Hóa đơn bị thay thế</th><th>Ngày HĐ</th><th>Giá HĐ(VNĐ)</th><th>Trạng thái xuất hóa đơn</th><th>Số dư trước (VNĐ)</th><th>Số dư sau (VNĐ)</th><th>Trạm / đoạn</th><th>Xem</th></tr></thead>
+     <tbody id="tb"></tbody>
+    </table></div>
+    <div class="pager"><span class="ps">Số bản ghi trên trang <b>10</b></span><span id="pgi">0 của 0</span><span class="nav">|‹&nbsp;&nbsp;‹&nbsp;&nbsp;›&nbsp;&nbsp;›|</span></div>
+   </div>
+  </div>
  </div>
 </main>
 </div>
 <script>
+// [loại chứng từ, ký hiệu, mã, loại HĐ, loại GD, bị thay thế, ngày, giá, trạng thái, dư trước, dư sau, trạm vào, trạm ra]
 const D=[
- ['Hóa đơn','5K26GXT','05601469','Hóa đơn sân bay','Dịch vụ sân bay','','01/11/2026 00:30','62C07082','Sân bay Tân Sơn Nhất',28000,'Đã phát hành',null,null],
- ['Hóa đơn','1C26TYY','00012873','Hóa đơn lượt','Xe qua trạm kín','','02/11/2026 08:15','30A12345','Pháp Vân – Cầu Giẽ',45000,'Đã phát hành',520000,475000],
- ['Biên lai','BL26A','00451120','Biên lai','Xe qua trạm mở','','03/11/2026 09:02','30A12345','Trạm Đầu tư công QL1',35000,'Đã phát hành',475000,440000],
- ['Hóa đơn','1C26TBD','00003311','Hóa đơn bãi đỗ','Dịch vụ bãi đỗ','','05/11/2026 18:40','30A12345','Bãi đỗ Vincom Bà Triệu',30000,'Đã phát hành',440000,410000],
- ['Hóa đơn','1C26TYY','00013002','Hóa đơn tháng/quý','Vé tháng/quý','','06/11/2026 10:00','62C07082','Pháp Vân – Cầu Giẽ',1200000,'Đã phát hành',1800000,600000],
- ['Hóa đơn','1C26TSM','00000981','Hóa đơn SMS','Đăng ký/gia hạn SMS','','07/11/2026 07:30','','',15000,'Đã phát hành',600000,585000],
- ['Hóa đơn','5K26GXN','02210457','Hóa đơn sân bay','Dịch vụ sân bay','','10/11/2026 21:12','30A12345','Sân bay Nội Bài',35000,'Đã phát hành',null,null],
- ['Hóa đơn','1C26TYY','00013200','Hóa đơn điều chỉnh','Xe qua trạm kín','00012873','12/11/2026 14:05','30A12345','Pháp Vân – Cầu Giẽ',40000,'Đã phát hành',585000,545000],
- ['Hóa đơn','1C26TBD','00003402','Hóa đơn bãi đỗ','Dịch vụ bãi đỗ','','15/11/2026 19:20','62C07082','Bãi đỗ Times City',25000,'Chưa phát hành',545000,520000],
- ['Biên lai','BL26A','00451388','Biên lai','Xe qua trạm kín','','18/11/2026 06:44','62C07082','Trạm Đầu tư công QL5',40000,'Đã phát hành',520000,480000],
+ ['Hóa đơn','5K26GXT','05601469','Hóa đơn lượt','Dịch vụ thu phí sân bay','','01/11/2026','28.000','Đã phát hành','','','Sân bay Tân Sơn Nhất',''],
+ ['Hóa đơn','1C26TYY','00012873','Hóa đơn lượt','Xe qua trạm kín','','02/11/2026','45.000','Đã phát hành','520.000','475.000','Pháp Vân','Cầu Giẽ'],
+ ['Biên lai','BL26A','00451120','Biên lai','Xe qua trạm mở','','03/11/2026','35.000','Đã phát hành','475.000','440.000','Trạm QL1 Km 12',''],
+ ['Hóa đơn','1C26TBD','00003311','Hóa đơn lượt','Dịch vụ thu phí điểm đỗ','','05/11/2026','30.000','Đã phát hành','440.000','410.000','Bãi đỗ Vincom Bà Triệu',''],
+ ['Hóa đơn','1C26TYY','00013002','Hóa đơn tháng/quý','Vé tháng/quý','','06/11/2026','1.200.000','Đã phát hành','1.800.000','600.000','Pháp Vân','Cầu Giẽ'],
+ ['Hóa đơn','1C26TSM','00000981','Hóa đơn SMS','Đăng ký/ gia hạn SMS','','07/11/2026','15.000','Đã phát hành','600.000','585.000','',''],
+ ['Hóa đơn','5K26GXN','02210457','Hóa đơn lượt','Dịch vụ thu phí sân bay','','10/11/2026','35.000','Đã phát hành','','','Sân bay Nội Bài',''],
+ ['Hóa đơn','1C26TYY','00013200','Hóa đơn điều chỉnh','Xe qua trạm kín','00012873','12/11/2026','40.000','Đã phát hành','585.000','545.000','Pháp Vân','Cầu Giẽ'],
+ ['Hóa đơn','1C26TBD','00003402','Hóa đơn lượt','Dịch vụ thu phí điểm đỗ','','15/11/2026','25.000','Chưa phát hành','545.000','520.000','Bãi đỗ Times City',''],
+ ['Biên lai','BL26A','00451388','Biên lai','Xe qua trạm kín','','18/11/2026','40.000','Đã phát hành','520.000','480.000','Trạm QL5 Km 20','Trạm QL5 Km 45'],
 ];
-const fmt=n=>n==null?'':n.toLocaleString('vi-VN');
-const sta=[...new Set(D.map(r=>r[8]).filter(Boolean))];
-document.getElementById('fSta').innerHTML+=sta.map(s=>`<option>${s}</option>`).join('');
-const NEW=['Dịch vụ sân bay','Dịch vụ bãi đỗ'];
-function badge(s){return `<span class="b ${s=='Đã phát hành'?'ok':s=='Chưa phát hành'?'no':'rep'}">${s}</span>`}
+const opt=(id,arr)=>{const s=document.getElementById(id);[...new Set(arr.filter(Boolean))].forEach(v=>s.add(new Option(v)))};
+opt('fIn',D.map(r=>r[11]));opt('fOut',D.map(r=>r[12]));
+document.querySelectorAll('.fld select').forEach(s=>{const w=s.parentElement;const ph=s.options[0].text;s.addEventListener('change',()=>{w.classList.toggle('has',!!s.value);let lb=w.querySelector('.lb');if(s.value&&!lb&&ph!=='Tất cả'){lb=document.createElement('span');lb.className='lb';lb.textContent=ph;w.prepend(lb)}if(!s.value&&lb&&!w.classList.contains('new'))lb.remove()})});
 function render(){
  const v=id=>document.getElementById(id).value.trim().toLowerCase();
- const rows=D.filter(r=>(!v('fNo')||r[2].includes(v('fNo')))&&(!v('fPlate')||r[7].toLowerCase().includes(v('fPlate')))&&(!v('fDoc')||r[0].toLowerCase()==v('fDoc'))&&(!v('fType')||r[4].toLowerCase()==v('fType'))&&(!v('fSt')||r[10].toLowerCase()==v('fSt'))&&(!v('fSta')||r[8].toLowerCase()==v('fSta')));
+ const rows=D.filter(r=>(!v('fNo')||r[2].includes(v('fNo')))&&(!v('fDoc')||r[0].toLowerCase()==v('fDoc'))&&(!v('fSt')||r[8].toLowerCase()==v('fSt'))&&(!v('fType')||r[4].toLowerCase()==v('fType'))&&(!v('fIn')||r[11].toLowerCase()==v('fIn'))&&(!v('fOut')||r[12].toLowerCase()==v('fOut')));
  document.getElementById('cnt').textContent=`(${rows.length})`;
  document.getElementById('pgi').textContent=rows.length?`1 - ${rows.length} của ${rows.length}`:'0 của 0';
- document.getElementById('tb').innerHTML=rows.length?rows.map((r,i)=>{const n=NEW.includes(r[4]);return `<tr${n?' class="new"':''}>
- <td>${i+1}</td><td><span class="b ${r[0]=='Hóa đơn'?'hd':'bl'}">${r[0]}</span></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td>${r[8]}</td>
- <td class="num">${fmt(r[9])}</td><td>${badge(r[10])}</td><td class="num">${fmt(r[11])}</td><td class="num">${fmt(r[12])}</td>
- <td><span class="ico" title="Xem">👁</span><span class="ico" title="Tải">⬇</span></td></tr>`}).join(''):'<tr><td colspan="15" class="empty">Không tìm thấy bản ghi</td></tr>';
+ document.getElementById('tb').innerHTML=rows.length?rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td class="n">${r[7]}</td><td>${r[8]}</td><td class="n">${r[9]}</td><td class="n">${r[10]}</td><td>${[r[11],r[12]].filter(Boolean).join(' - ')}</td><td><span class="eye" title="Xem"></span><span class="dl" title="Tải">⤓</span></td></tr>`).join(''):'<tr><td colspan="14" class="empty">Không tìm thấy bản ghi</td></tr>';
 }
 render();
 </script>
