@@ -191,7 +191,7 @@ td.empty{text-align:center;font-weight:500}
     <div class="fld has dt" id="wDate"><span class="lb req">Ngày tạo hóa đơn</span><span class="val" id="dateTxt"></span><span class="cal"></span><div class="dp" id="dp"></div></div>
     <div class="fld"><input id="fNo" placeholder="Số hóa đơn"></div>
     <div class="fld"><input id="fPlate" placeholder="Biển số xe"></div>
-    <div class="fld sel" data-k="st" data-ph="Trạng thái hóa đơn"></div>
+    <div class="fld sel" data-k="st" data-ph="Trạng thái hóa đơn/biên lai"></div>
     <div class="fld sel" data-k="type" data-ph="Loại giao dịch"></div>
     <div class="fld sel" data-k="in" data-ph="Trạm vào"></div>
     <div class="fld sel" data-k="out" data-ph="Trạm ra"></div>
@@ -201,7 +201,7 @@ td.empty{text-align:center;font-weight:500}
    <div class="res">
     <h5>LỊCH SỬ HÓA ĐƠN/BIÊN LAI <span id="cnt">(0)</span></h5>
     <div class="tw"><table>
-     <thead><tr><th>STT</th><th class="new">Loại chứng từ</th><th>Ký hiệu HĐ</th><th>Mã HĐ</th><th>Loại hóa đơn</th><th>Loại giao dịch</th><th>Hóa đơn bị thay thế</th><th>Ngày HĐ</th><th class="r">Giá HĐ(VNĐ)</th><th>Trạng thái xuất hóa đơn</th><th class="r">Số dư trước (VNĐ)</th><th class="r">Số dư sau (VNĐ)</th><th>Trạm / đoạn</th><th>Xem</th></tr></thead>
+     <thead><tr><th>STT</th><th class="new">Loại chứng từ</th><th>Ký hiệu HĐ</th><th>Mã HĐ/Số BL</th><th class="new">Biển số xe</th><th>Loại hóa đơn/biên lai</th><th>Loại giao dịch</th><th>Hóa đơn bị thay thế</th><th>Ngày HĐ</th><th class="r">Giá HĐ(VNĐ)</th><th>Trạng thái xuất hóa đơn</th><th class="r">Số dư trước (VNĐ)</th><th class="r">Số dư sau (VNĐ)</th><th>Trạm / đoạn</th><th>Xem</th></tr></thead>
      <tbody id="tb"></tbody>
     </table></div>
     <div class="pager"><span class="ps">Số bản ghi trên trang <b>10</b></span><span id="pgi">0 của 0</span><span class="nav">|‹&nbsp;&nbsp;‹&nbsp;&nbsp;›&nbsp;&nbsp;›|</span></div>
@@ -213,21 +213,23 @@ td.empty{text-align:center;font-weight:500}
 <script>
 // [loại chứng từ, ký hiệu, mã, loại HĐ, loại GD, bị thay thế, ngày, giá, trạng thái xuất, dư trước, dư sau, trạm vào, trạm ra]
 const D=[
- ['Hóa đơn','C26TMB','C26TMB183-Hóa đơn gộp tháng 10','Hóa đơn gốc','Hóa đơn gộp tháng','C26TMB331','26/11/2026 09:04:30','-75,000','Đã phát hành','','','',''],
- ['Hóa đơn','C26TMB','C26TMB179-Hóa đơn gộp tháng 10','Hóa đơn gốc','Hóa đơn gộp tháng','C26TMB331','25/11/2026 17:32:40','-45,000','Đã phát hành','','','',''],
- ['Hóa đơn','C26TMB','C26TMB331-Hóa đơn gộp tháng 11','Hóa đơn gốc','Hóa đơn gộp tháng','','25/11/2026 17:02:48','375,000','Đã phát hành','','','',''],
- ['Hóa đơn','5K26GXT','05601469','Hóa đơn gốc','Dịch vụ thu phí sân bay','','22/11/2026 00:30:12','28,000','Đã phát hành','','','Sân bay Tân Sơn Nhất',''],
- ['Biên lai','BL26A','00451388','Hóa đơn gốc','Xe qua trạm kín','','18/11/2026 06:44:10','40,000','Đã phát hành','520,000','480,000','An Dân (Thạch Bàn)','Bắc Bình Định'],
- ['Hóa đơn','1C26TBD','00003402','Hóa đơn gốc','Dịch vụ thu phí điểm đỗ','','15/11/2026 19:20:05','25,000','Chưa phát hành','545,000','520,000','Bãi đỗ Times City',''],
- ['Hóa đơn','1C26TYY','00013200','Hóa đơn thay thế','Xe qua trạm kín','00012873','12/11/2026 14:05:33','40,000','Đã phát hành','585,000','545,000','Pháp Vân','Cầu Giẽ'],
- ['Hóa đơn','5K26GXN','02210457','Hóa đơn gốc','Dịch vụ thu phí sân bay','','10/11/2026 21:12:47','35,000','Đã phát hành','','','Sân bay Nội Bài',''],
- ['Hóa đơn','1C26TSM','00000981','Hóa đơn gốc','Đăng ký/ gia hạn SMS','','07/11/2026 07:30:00','15,000','Đã phát hành','600,000','585,000','',''],
- ['Hóa đơn','1C26TYY','00013002','Hóa đơn gốc','Vé tháng/quý','','06/11/2026 10:00:21','1,200,000','Đã phát hành','1,800,000','600,000','Pháp Vân','Cầu Giẽ'],
- ['Hóa đơn','1C26TBD','00003311','Hóa đơn gốc','Dịch vụ thu phí điểm đỗ','','05/11/2026 18:40:09','30,000','Đã phát hành','440,000','410,000','Bãi đỗ Vincom Bà Triệu',''],
- ['Biên lai','BL26A','00451120','Hóa đơn gốc','Xe qua trạm mở','','03/11/2026 09:02:55','35,000','Đã phát hành','475,000','440,000','An Sương - An Lạc',''],
- ['Hóa đơn','1C26TYY','00012873','Hóa đơn bị thay thế','Xe qua trạm kín','','02/11/2026 08:15:42','45,000','Đã phát hành','520,000','475,000','Pháp Vân','Cầu Giẽ'],
+ ['Hóa đơn','C26TMB','C26TMB183-Hóa đơn gộp tháng 10','Hóa đơn gốc','Hóa đơn gộp tháng','C26TMB331','26/11/2026 09:04:30','-75,000','Đã phát hành','','','','',''],
+ ['Hóa đơn','C26TMB','C26TMB179-Hóa đơn gộp tháng 10','Hóa đơn gốc','Hóa đơn gộp tháng','C26TMB331','25/11/2026 17:32:40','-45,000','Đã phát hành','','','','',''],
+ ['Hóa đơn','C26TMB','C26TMB331-Hóa đơn gộp tháng 11','Hóa đơn gốc','Hóa đơn gộp tháng','','25/11/2026 17:02:48','375,000','Đã phát hành','','','','',''],
+ ['Hóa đơn','5K26GXT','05601469','Hóa đơn gốc','Dịch vụ thu phí sân bay','','22/11/2026 00:30:12','28,000','Đã phát hành','','','Sân bay Tân Sơn Nhất','','51K23456'],
+ ['Biên lai','1C26TBL','00351776','Biên lai gốc','Xe qua trạm kín','','18/11/2026 08:15:39','52,000','Đã phát hành','520,000','468,000','Nút giao Mai Sơn Km274+111','Nút giao Đồng Xuân Km327+100','17A12312'],
+ ['Biên lai','1C26TBL','00351769','Biên lai gốc','Xe qua trạm kín','','18/11/2026 08:15:39','71,000','Đã phát hành','591,000','520,000','Nút giao Mai Sơn Km274+111','Nút giao Nghi Sơn Km379+550','17A12312'],
+ ['Biên lai','1C26TBL','00351796','Biên lai gốc','Xe qua trạm kín','','17/11/2026 16:40:02','38,000','Đã phát hành','629,000','591,000','Nút giao Mai Sơn Km274+111','Nút giao Đồng Thắng Km335+400','17A12312'],
+ ['Hóa đơn','1C26TBD','00003402','Hóa đơn gốc','Dịch vụ thu phí điểm đỗ','','15/11/2026 19:20:05','25,000','Chưa phát hành','545,000','520,000','Bãi đỗ Times City','','30H67890'],
+ ['Hóa đơn','1C26TYY','00013200','Hóa đơn thay thế','Xe qua trạm kín','00012873','12/11/2026 14:05:33','40,000','Đã phát hành','585,000','545,000','Pháp Vân','Cầu Giẽ','30H67890'],
+ ['Hóa đơn','5K26GXN','02210457','Hóa đơn gốc','Dịch vụ thu phí sân bay','','10/11/2026 21:12:47','35,000','Đã phát hành','','','Sân bay Nội Bài','','30H67890'],
+ ['Hóa đơn','1C26TSM','00000981','Hóa đơn gốc','Đăng ký/ gia hạn SMS','','07/11/2026 07:30:00','15,000','Đã phát hành','600,000','585,000','','',''],
+ ['Hóa đơn','1C26TYY','00013002','Hóa đơn gốc','Vé tháng/quý','','06/11/2026 10:00:21','1,200,000','Đã phát hành','1,800,000','600,000','Pháp Vân','Cầu Giẽ','30H67890'],
+ ['Hóa đơn','1C26TBD','00003311','Hóa đơn gốc','Dịch vụ thu phí điểm đỗ','','05/11/2026 18:40:09','30,000','Đã phát hành','440,000','410,000','Bãi đỗ Vincom Bà Triệu','','30H67890'],
+ ['Biên lai','1C26TBL','00351793','Biên lai gốc','Xe qua trạm kín','','03/11/2026 09:02:55','96,000','Đã phát hành','475,000','379,000','Nút giao Mai Sơn Km274+111','Nút giao Diễn Cát Km429+715','17A12312'],
+ ['Hóa đơn','1C26TYY','00012873','Hóa đơn bị thay thế','Xe qua trạm kín','','02/11/2026 08:15:42','45,000','Đã phát hành','520,000','475,000','Pháp Vân','Cầu Giẽ','30H67890'],
 ];
-const STATIONS=['An Dân (Thạch Bàn)','An Sương - An Lạc','An Thới Trung','An Thuận Phát (Phước Tân)','Bắc Bình Định','Cầu Giẽ','Pháp Vân','Sân bay Nội Bài','Sân bay Tân Sơn Nhất','Bãi đỗ Times City','Bãi đỗ Vincom Bà Triệu'];
+const STATIONS=['An Dân (Thạch Bàn)','An Sương - An Lạc','An Thới Trung','Bắc Bình Định','Cầu Giẽ','Nút giao Diễn Cát Km429+715','Nút giao Đồng Thắng Km335+400','Nút giao Đồng Xuân Km327+100','Nút giao Mai Sơn Km274+111','Nút giao Nghi Sơn Km379+550','Pháp Vân','Sân bay Nội Bài','Sân bay Tân Sơn Nhất','Bãi đỗ Times City','Bãi đỗ Vincom Bà Triệu'];
 const OPTS={
  st:['Hóa đơn gốc','Hóa đơn thay thế','Hóa đơn điều chỉnh, thay thế','Hóa đơn bị thay thế','Hóa đơn bị xóa bỏ'],
  type:['Xe qua trạm kín','Xe qua trạm mở','Vé tháng/quý','Đăng ký/ gia hạn SMS','Hóa đơn gộp tháng','Dịch vụ thu phí sân bay','Dịch vụ thu phí điểm đỗ'],
@@ -268,10 +270,10 @@ drawDP();
 const pd=s=>{const[a,b,c]=s.slice(0,10).split('/');return new Date(+c,b-1,+a)};
 function render(){
  const v=id=>document.getElementById(id).value.trim().toLowerCase();
- const rows=D.filter(r=>{const t=pd(r[6]);return t>=ds&&(!de||t<=de)&&(!v('fNo')||r[2].includes(v('fNo')))&&(!F.doc||r[0]==F.doc)&&(!F.st||r[3]==F.st)&&(!F.type||r[4]==F.type)&&(!F.in||r[11]==F.in)&&(!F.out||r[12]==F.out)});
+ const rows=D.filter(r=>{const t=pd(r[6]);return t>=ds&&(!de||t<=de)&&(!v('fNo')||r[2].toLowerCase().includes(v('fNo')))&&(!v('fPlate')||(r[13]||'').toLowerCase().includes(v('fPlate')))&&(!F.doc||r[0]==F.doc)&&(!F.st||r[3].replace(/^(Hóa đơn|Biên lai) /,'')==F.st.replace(/^(Hóa đơn|Biên lai) /,''))&&(!F.type||r[4]==F.type)&&(!F.in||r[11]==F.in)&&(!F.out||r[12]==F.out)});
  document.getElementById('cnt').textContent=`(${rows.length})`;
  document.getElementById('pgi').textContent=rows.length?`1 - ${rows.length} của ${rows.length}`:'0 của 0';
- document.getElementById('tb').innerHTML=rows.length?rows.map((r,i)=>`<tr><td class="c">${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td style="min-width:150px">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="c">${r[5]}</td><td class="c">${r[6].slice(0,10)}<br>${r[6].slice(11)}</td><td class="n">${r[7]}</td><td>${r[8]}</td><td class="n">${r[9]}</td><td class="n">${r[10]}</td><td>${[r[11],r[12]].filter(Boolean).join(' - ')}</td><td class="act"><span class="ie" title="Xem"></span><span class="idl" title="Tải"><i></i></span></td></tr>`).join(''):'<tr><td colspan="14" class="empty">Không tìm thấy bản ghi</td></tr>';
+ document.getElementById('tb').innerHTML=rows.length?rows.map((r,i)=>`<tr><td class="c">${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td style="min-width:150px">${r[2]}</td><td class="c">${r[13]||""}</td><td>${r[3]}</td><td>${r[4]}</td><td class="c">${r[5]}</td><td class="c">${r[6].slice(0,10)}<br>${r[6].slice(11)}</td><td class="n">${r[7]}</td><td>${r[8]}</td><td class="n">${r[9]}</td><td class="n">${r[10]}</td><td>${[r[11],r[12]].filter(Boolean).map(x=>x.replace(/^Nút giao /,'').replace(/ Km.*$/,'')).join(' - ')}</td><td class="act"><span class="ie" title="Xem"></span><span class="idl" title="Tải"><i></i></span></td></tr>`).join(''):'<tr><td colspan="15" class="empty">Không tìm thấy bản ghi</td></tr>';
 }
 render();
 </script>
