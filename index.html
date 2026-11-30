@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM – Lịch sử hóa đơn/biên lai (mockup)</title>
+<style>
+:root{--o1:#f39232;--o2:#e8455c;--or:#f07b2b;--bg:#f2f3f5;--card:#fff;--line:#d9dce1;--tx:#2b2f36;--mut:#6b7280;--chip:#fff3e8;--new:#7030a0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Roboto,Arial,sans-serif;font-size:14px;color:var(--tx);background:var(--bg)}
+header{height:56px;background:linear-gradient(90deg,var(--o1),var(--o2));display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff}
+.logo{font-weight:700;font-style:italic;font-size:24px;letter-spacing:.5px}
+.user{background:rgba(255,255,255,.2);border-radius:16px;padding:4px 12px;font-size:13px}
+.wrap{display:flex;min-height:calc(100vh - 56px)}
+aside{width:250px;background:#fff;border-right:1px solid var(--line);padding:8px 0;flex-shrink:0}
+aside div{padding:10px 20px;color:#333}
+aside .grp{color:var(--or);font-weight:500}
+aside .act{background:#f5f5f5;color:var(--or)}
+main{flex:1;padding:16px;min-width:0}
+.crumb{font-size:13px;color:#444;margin-bottom:12px}
+.card{background:var(--card);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:16px;margin-bottom:16px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.f{flex:1 1 220px;display:flex;flex-direction:column;position:relative}
+.f label{font-size:11px;color:var(--mut);position:absolute;top:-7px;left:10px;background:#fff;padding:0 4px}
+.f label .req{color:#e53935}
+input,select{height:40px;border:1px solid var(--line);border-radius:4px;padding:0 10px;font-size:14px;background:#fff;color:var(--tx)}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{padding:12px 18px;white-space:nowrap;color:#333;cursor:default}
+.tab.on{background:#fde9d8;color:var(--or);border-bottom:2px solid var(--or);font-weight:500}
+.tab.old{color:#aaa;text-decoration:line-through}
+.btns{display:flex;gap:12px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+button{height:40px;padding:0 20px;border:0;border-radius:20px;background:#fde3cc;color:#333;font-size:15px;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+button.pri{background:var(--or);color:#fff}
+h3{font-size:15px;font-weight:500;margin:0 0 12px}
+h3 span{color:var(--or)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1500px;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{background:#f7f7f8;font-weight:500;white-space:nowrap}
+td.num{text-align:right}
+.b{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;white-space:nowrap}
+.b.hd{background:#e3f0ff;color:#1565c0}.b.bl{background:#e8f5e9;color:#2e7d32}
+.b.ok{background:#e8f5e9;color:#2e7d32}.b.no{background:#fff3e0;color:#ef6c00}.b.rep{background:#fce4ec;color:#c2185b}
+.new{color:var(--new);font-weight:500}
+.ico{cursor:pointer;margin-right:6px}
+.pg{display:flex;justify-content:flex-end;gap:16px;align-items:center;margin-top:10px;font-size:12px;color:var(--mut)}
+.note{border-left:3px solid var(--new);background:#f6f0fb;padding:10px 12px;font-size:13px;margin-bottom:16px}
+.note b{color:var(--new)}
+.empty{text-align:center;font-weight:500;padding:14px}
+@media (max-width:900px){aside{display:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">ePass</div><div class="user">vdtc_test</div></header>
+<div class="wrap">
+<aside>
+ <div>Đăng ký dịch vụ</div><div class="grp">Quản lý khách hàng</div>
+ <div>Đăng ký khách hàng</div><div class="act">Tra cứu thông tin</div><div>Thay đổi thông tin</div>
+ <div>Mua vé tháng quý</div><div>Quản lý hợp đồng</div><div>Quản lý hồ sơ</div>
+</aside>
+<main>
+ <div class="crumb">Trang chủ › Quản lý khách hàng › Tra cứu thông tin › Hợp đồng V002754369</div>
+ <div class="note"><b>Mockup:</b> gộp tab "Lịch sử hóa đơn" và "Lịch sử biên lai" thành một tab <b>Lịch sử hóa đơn/biên lai</b> ở cấp hợp đồng, bổ sung <b>hóa đơn dịch vụ sân bay và bãi đỗ</b> (hiện phải vào lịch sử từng xe). Phần màu tím là phần mới. Dữ liệu là dữ liệu giả.</div>
+ <div class="card" style="padding:0">
+  <div class="tabs">
+   <div class="tab">Thông tin hợp đồng</div><div class="tab">Danh sách phương tiện</div><div class="tab">Hồ sơ đính kèm</div>
+   <div class="tab">Lịch sử tác động</div><div class="tab">Lịch sử tài khoản</div>
+   <div class="tab on">Lịch sử hóa đơn/biên lai</div>
+   <div class="tab old" title="Gộp vào tab Lịch sử hóa đơn/biên lai">Lịch sử hóa đơn</div>
+   <div class="tab old" title="Gộp vào tab Lịch sử hóa đơn/biên lai">Lịch sử biên lai</div>
+   <div class="tab">Cảnh báo vi phạm</div>
+  </div>
+  <div style="padding:20px 16px 16px">
+   <div class="row" style="margin-bottom:16px">
+    <div class="f"><label>Ngày phát hành <span class="req">*</span></label><input id="fDate" value="01/11/2026 – 30/11/2026"></div>
+    <div class="f"><label>Số hóa đơn/biên lai</label><input id="fNo" placeholder="Số hóa đơn/biên lai"></div>
+    <div class="f"><label>Biển số xe</label><input id="fPlate" placeholder="Biển số xe"></div>
+   </div>
+   <div class="row" style="margin-bottom:16px">
+    <div class="f"><label class="new">Loại chứng từ</label><select id="fDoc"><option value="">Tất cả</option><option>Hóa đơn</option><option>Biên lai</option></select></div>
+    <div class="f"><label>Loại giao dịch</label><select id="fType"><option value="">Tất cả</option><option>Xe qua trạm kín</option><option>Xe qua trạm mở</option><option>Vé tháng/quý</option><option>Đăng ký/gia hạn SMS</option><option class="new">Dịch vụ sân bay</option><option class="new">Dịch vụ bãi đỗ</option></select></div>
+    <div class="f"><label>Trạng thái</label><select id="fSt"><option value="">Tất cả</option><option>Đã phát hành</option><option>Chưa phát hành</option><option>Đã bị thay thế</option></select></div>
+   </div>
+   <div class="row">
+    <div class="f"><label class="new">Trạm/điểm đỗ</label><select id="fSta"><option value="">Tất cả</option></select></div>
+    <div class="f" style="visibility:hidden"></div><div class="f" style="visibility:hidden"></div>
+   </div>
+   <div class="btns"><button class="pri" onclick="render()">Tìm kiếm</button><button onclick="alert('Xuất bảng kê Excel theo điều kiện tìm kiếm')">Xuất Excel</button></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>LỊCH SỬ HÓA ĐƠN/BIÊN LAI <span id="cnt">(0)</span></h3>
+  <div class="tbl"><table>
+   <thead><tr><th>STT</th><th class="new">Loại chứng từ</th><th>Ký hiệu</th><th>Số HĐ/BL</th><th>Loại hóa đơn</th><th>Loại giao dịch</th><th>HĐ/BL bị thay thế</th><th>Ngày phát hành</th><th>Biển số</th><th>Trạm/điểm đỗ</th><th>Số tiền (VNĐ)</th><th>Trạng thái</th><th>Số dư trước (VNĐ)</th><th>Số dư sau (VNĐ)</th><th>Xem/Tải</th></tr></thead>
+   <tbody id="tb"></tbody>
+  </table></div>
+  <div class="pg"><span>Số bản ghi trên trang 10</span><span id="pgi"></span></div>
+ </div>
+</main>
+</div>
+<script>
+const D=[
+ ['Hóa đơn','5K26GXT','05601469','Hóa đơn sân bay','Dịch vụ sân bay','','01/11/2026 00:30','62C07082','Sân bay Tân Sơn Nhất',28000,'Đã phát hành',null,null],
+ ['Hóa đơn','1C26TYY','00012873','Hóa đơn lượt','Xe qua trạm kín','','02/11/2026 08:15','30A12345','Pháp Vân – Cầu Giẽ',45000,'Đã phát hành',520000,475000],
+ ['Biên lai','BL26A','00451120','Biên lai','Xe qua trạm mở','','03/11/2026 09:02','30A12345','Trạm Đầu tư công QL1',35000,'Đã phát hành',475000,440000],
+ ['Hóa đơn','1C26TBD','00003311','Hóa đơn bãi đỗ','Dịch vụ bãi đỗ','','05/11/2026 18:40','30A12345','Bãi đỗ Vincom Bà Triệu',30000,'Đã phát hành',440000,410000],
+ ['Hóa đơn','1C26TYY','00013002','Hóa đơn tháng/quý','Vé tháng/quý','','06/11/2026 10:00','62C07082','Pháp Vân – Cầu Giẽ',1200000,'Đã phát hành',1800000,600000],
+ ['Hóa đơn','1C26TSM','00000981','Hóa đơn SMS','Đăng ký/gia hạn SMS','','07/11/2026 07:30','','',15000,'Đã phát hành',600000,585000],
+ ['Hóa đơn','5K26GXN','02210457','Hóa đơn sân bay','Dịch vụ sân bay','','10/11/2026 21:12','30A12345','Sân bay Nội Bài',35000,'Đã phát hành',null,null],
+ ['Hóa đơn','1C26TYY','00013200','Hóa đơn điều chỉnh','Xe qua trạm kín','00012873','12/11/2026 14:05','30A12345','Pháp Vân – Cầu Giẽ',40000,'Đã phát hành',585000,545000],
+ ['Hóa đơn','1C26TBD','00003402','Hóa đơn bãi đỗ','Dịch vụ bãi đỗ','','15/11/2026 19:20','62C07082','Bãi đỗ Times City',25000,'Chưa phát hành',545000,520000],
+ ['Biên lai','BL26A','00451388','Biên lai','Xe qua trạm kín','','18/11/2026 06:44','62C07082','Trạm Đầu tư công QL5',40000,'Đã phát hành',520000,480000],
+];
+const fmt=n=>n==null?'':n.toLocaleString('vi-VN');
+const sta=[...new Set(D.map(r=>r[8]).filter(Boolean))];
+document.getElementById('fSta').innerHTML+=sta.map(s=>`<option>${s}</option>`).join('');
+const NEW=['Dịch vụ sân bay','Dịch vụ bãi đỗ'];
+function badge(s){return `<span class="b ${s=='Đã phát hành'?'ok':s=='Chưa phát hành'?'no':'rep'}">${s}</span>`}
+function render(){
+ const v=id=>document.getElementById(id).value.trim().toLowerCase();
+ const rows=D.filter(r=>(!v('fNo')||r[2].includes(v('fNo')))&&(!v('fPlate')||r[7].toLowerCase().includes(v('fPlate')))&&(!v('fDoc')||r[0].toLowerCase()==v('fDoc'))&&(!v('fType')||r[4].toLowerCase()==v('fType'))&&(!v('fSt')||r[10].toLowerCase()==v('fSt'))&&(!v('fSta')||r[8].toLowerCase()==v('fSta')));
+ document.getElementById('cnt').textContent=`(${rows.length})`;
+ document.getElementById('pgi').textContent=rows.length?`1 - ${rows.length} của ${rows.length}`:'0 của 0';
+ document.getElementById('tb').innerHTML=rows.length?rows.map((r,i)=>{const n=NEW.includes(r[4]);return `<tr${n?' class="new"':''}>
+ <td>${i+1}</td><td><span class="b ${r[0]=='Hóa đơn'?'hd':'bl'}">${r[0]}</span></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td>${r[8]}</td>
+ <td class="num">${fmt(r[9])}</td><td>${badge(r[10])}</td><td class="num">${fmt(r[11])}</td><td class="num">${fmt(r[12])}</td>
+ <td><span class="ico" title="Xem">👁</span><span class="ico" title="Tải">⬇</span></td></tr>`}).join(''):'<tr><td colspan="15" class="empty">Không tìm thấy bản ghi</td></tr>';
+}
+render();
+</script>
+</body>
+</html>
