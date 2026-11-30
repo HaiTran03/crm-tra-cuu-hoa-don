@@ -74,7 +74,7 @@ main{flex:1;min-width:0;padding:12px 14px}
 table{border-collapse:collapse;width:100%;min-width:1180px;font-size:13.5px}
 th{border:1px solid var(--line2);padding:9px 7px;font-weight:500;color:#424242;text-align:left;white-space:nowrap;background:#fff}
 th.new{color:var(--new)}
-td{border:1px solid var(--line2);padding:9px 7px;color:#212121;vertical-align:middle}
+td{border:1px solid var(--line2);padding:9px 7px;white-space:nowrap;color:#212121;vertical-align:middle}
 td.n{text-align:right}
 td.empty{text-align:center;font-weight:500}
 .eye{display:inline-block;width:18px;height:12px;border:1.6px solid #616161;border-radius:50%/60%;position:relative;cursor:pointer;margin-right:8px;vertical-align:middle}
@@ -87,6 +87,33 @@ td.empty{text-align:center;font-weight:500}
 .pager .nav{display:flex;gap:22px;font-size:17px;color:#9e9e9e;letter-spacing:-1px}
 .note{margin:0 0 12px;border-left:3px solid var(--new);background:#f6f0fb;padding:8px 12px;font-size:12.5px;color:#333}
 .note b{color:var(--new)}
+
+.sel{cursor:pointer;user-select:none}
+.sel .val{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sel .val.plc{color:#757575}
+.sel.open{border:2px solid var(--or);padding:0 9px}
+.sel.open .lb{color:var(--or)}
+.sel.open .caret{border-top:0;border-bottom:5px solid #666;top:16px}
+.menu{position:absolute;left:4px;right:20px;top:42px;background:#fff;box-shadow:0 5px 12px rgba(0,0,0,.22),0 1px 3px rgba(0,0,0,.12);border-radius:2px;z-index:20;max-height:218px;overflow-y:auto;display:none;padding:2px 0}
+.sel.open .menu{display:block}
+.menu div{padding:12px 14px;font-size:14.5px;color:#212121;white-space:nowrap}
+.menu div:hover,.menu div.hi{background:#f2f2f2}
+.menu div.on{background:#ececec}
+.menu div.nw{color:var(--new)}
+.menu::-webkit-scrollbar{width:8px}.menu::-webkit-scrollbar-thumb{background:#bdbdbd;border-radius:4px}
+.dp{position:absolute;left:2px;top:40px;width:266px;background:#fff;box-shadow:0 5px 14px rgba(0,0,0,.25);border-radius:4px;z-index:30;padding:14px 12px 16px;display:none;font-size:12.5px}
+.dp.open{display:block}
+.dph{display:flex;align-items:center;justify-content:space-between;margin:4px 6px 14px;font-size:13px;color:#212121}
+.dph .nv{display:flex;gap:22px;color:#757575;font-size:17px;cursor:pointer}
+.dpg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:8px;text-align:center}
+.dpg .wd{font-size:10px;color:#9e9e9e;padding-bottom:8px;border-bottom:1px solid #eee}
+.dpg .mn{grid-column:span 3;text-align:left;padding-left:8px;color:#757575;line-height:28px}
+.dpg .d{line-height:28px;width:32px;height:28px;margin:0 auto;border-radius:16px;cursor:pointer;color:#212121}
+.dpg .d:hover{background:#eee}
+.dpg .d.in{background:#ede7f6;border-radius:0;width:100%}
+.dpg .d.st,.dpg .d.en{background:#5e35b1;color:#fff;border-radius:16px;width:32px}
+.dpf{margin-top:10px;font-size:11.5px;color:#757575;text-align:center}
+.fld.dt{cursor:pointer}
 @media (max-width:1300px){.cust{display:none}}
 @media (max-width:900px){aside{display:none}.fgrid,.grid3{grid-template-columns:1fr}}
 </style>
@@ -150,14 +177,14 @@ td.empty{text-align:center;font-weight:500}
     <div class="tab on">Lịch sử hóa đơn/biên lai</div><div class="tab">Cảnh báo vi phạm</div>
    </div><span class="ar">›</span></div>
    <div class="fbox"><div class="fgrid">
-    <div class="fld has"><span class="lb req">Ngày tạo hóa đơn</span><input value="01/11/2026 – 30/11/2026"><span class="cal"></span></div>
+    <div class="fld has dt" id="wDate"><span class="lb req">Ngày tạo hóa đơn</span><span class="val" id="dateTxt"></span><span class="cal"></span><div class="dp" id="dp"></div></div>
     <div class="fld"><input id="fNo" placeholder="Số hóa đơn"></div>
     <div class="fld"><input id="fPlate" placeholder="Biển số xe"></div>
-    <div class="fld new" id="wDoc"><span class="lb">Loại chứng từ</span><select id="fDoc"><option value="">Tất cả</option><option>Hóa đơn</option><option>Biên lai</option></select><span class="caret"></span></div>
-    <div class="fld" id="wSt"><select id="fSt"><option value="">Trạng thái hóa đơn</option><option>Đã phát hành</option><option>Chưa phát hành</option></select><span class="caret"></span></div>
-    <div class="fld" id="wType"><select id="fType"><option value="">Loại giao dịch</option><option>Xe qua trạm kín</option><option>Xe qua trạm mở</option><option>Vé tháng/quý</option><option>Đăng ký/ gia hạn SMS</option><option>Dịch vụ thu phí sân bay</option><option>Dịch vụ thu phí điểm đỗ</option></select><span class="caret"></span></div>
-    <div class="fld" id="wIn"><select id="fIn"><option value="">Trạm vào</option></select><span class="caret"></span></div>
-    <div class="fld" id="wOut"><select id="fOut"><option value="">Trạm ra</option></select><span class="caret"></span></div>
+    <div class="fld sel" data-k="st" data-ph="Trạng thái hóa đơn"></div>
+    <div class="fld sel" data-k="type" data-ph="Loại giao dịch"></div>
+    <div class="fld sel" data-k="in" data-ph="Trạm vào"></div>
+    <div class="fld sel" data-k="out" data-ph="Trạm ra"></div>
+    <div class="fld sel new" data-k="doc" data-ph="Loại chứng từ"></div>
     <div class="bgrp"><button class="btn" onclick="render()">Tìm kiếm</button><button class="btn" onclick="alert('Xuất bảng kê Excel theo điều kiện tìm kiếm')">Xuất Excel</button></div>
    </div></div>
    <div class="res">
@@ -173,25 +200,61 @@ td.empty{text-align:center;font-weight:500}
 </main>
 </div>
 <script>
-// [loại chứng từ, ký hiệu, mã, loại HĐ, loại GD, bị thay thế, ngày, giá, trạng thái, dư trước, dư sau, trạm vào, trạm ra]
+// [loại chứng từ, ký hiệu, mã, loại HĐ, loại GD, bị thay thế, ngày, giá, trạng thái xuất, dư trước, dư sau, trạm vào, trạm ra]
 const D=[
- ['Hóa đơn','5K26GXT','05601469','Hóa đơn lượt','Dịch vụ thu phí sân bay','','01/11/2026','28.000','Đã phát hành','','','Sân bay Tân Sơn Nhất',''],
- ['Hóa đơn','1C26TYY','00012873','Hóa đơn lượt','Xe qua trạm kín','','02/11/2026','45.000','Đã phát hành','520.000','475.000','Pháp Vân','Cầu Giẽ'],
- ['Biên lai','BL26A','00451120','Biên lai','Xe qua trạm mở','','03/11/2026','35.000','Đã phát hành','475.000','440.000','Trạm QL1 Km 12',''],
- ['Hóa đơn','1C26TBD','00003311','Hóa đơn lượt','Dịch vụ thu phí điểm đỗ','','05/11/2026','30.000','Đã phát hành','440.000','410.000','Bãi đỗ Vincom Bà Triệu',''],
- ['Hóa đơn','1C26TYY','00013002','Hóa đơn tháng/quý','Vé tháng/quý','','06/11/2026','1.200.000','Đã phát hành','1.800.000','600.000','Pháp Vân','Cầu Giẽ'],
- ['Hóa đơn','1C26TSM','00000981','Hóa đơn SMS','Đăng ký/ gia hạn SMS','','07/11/2026','15.000','Đã phát hành','600.000','585.000','',''],
- ['Hóa đơn','5K26GXN','02210457','Hóa đơn lượt','Dịch vụ thu phí sân bay','','10/11/2026','35.000','Đã phát hành','','','Sân bay Nội Bài',''],
- ['Hóa đơn','1C26TYY','00013200','Hóa đơn điều chỉnh','Xe qua trạm kín','00012873','12/11/2026','40.000','Đã phát hành','585.000','545.000','Pháp Vân','Cầu Giẽ'],
- ['Hóa đơn','1C26TBD','00003402','Hóa đơn lượt','Dịch vụ thu phí điểm đỗ','','15/11/2026','25.000','Chưa phát hành','545.000','520.000','Bãi đỗ Times City',''],
- ['Biên lai','BL26A','00451388','Biên lai','Xe qua trạm kín','','18/11/2026','40.000','Đã phát hành','520.000','480.000','Trạm QL5 Km 20','Trạm QL5 Km 45'],
+ ['Hóa đơn','5K26GXT','05601469','Hóa đơn gốc','Dịch vụ thu phí sân bay','','01/11/2026','28.000','Đã phát hành','','','Sân bay Tân Sơn Nhất',''],
+ ['Hóa đơn','1C26TYY','00012873','Hóa đơn bị thay thế','Xe qua trạm kín','','02/11/2026','45.000','Đã phát hành','520.000','475.000','Pháp Vân','Cầu Giẽ'],
+ ['Biên lai','BL26A','00451120','Hóa đơn gốc','Xe qua trạm mở','','03/11/2026','35.000','Đã phát hành','475.000','440.000','An Sương - An Lạc',''],
+ ['Hóa đơn','1C26TBD','00003311','Hóa đơn gốc','Dịch vụ thu phí điểm đỗ','','05/11/2026','30.000','Đã phát hành','440.000','410.000','Bãi đỗ Vincom Bà Triệu',''],
+ ['Hóa đơn','1C26TYY','00013002','Hóa đơn gốc','Vé tháng/quý','','06/11/2026','1.200.000','Đã phát hành','1.800.000','600.000','Pháp Vân','Cầu Giẽ'],
+ ['Hóa đơn','1C26TSM','00000981','Hóa đơn gốc','Đăng ký/ gia hạn SMS','','07/11/2026','15.000','Đã phát hành','600.000','585.000','',''],
+ ['Hóa đơn','5K26GXN','02210457','Hóa đơn gốc','Dịch vụ thu phí sân bay','','10/11/2026','35.000','Đã phát hành','','','Sân bay Nội Bài',''],
+ ['Hóa đơn','1C26TYY','00013200','Hóa đơn thay thế','Xe qua trạm kín','00012873','12/11/2026','40.000','Đã phát hành','585.000','545.000','Pháp Vân','Cầu Giẽ'],
+ ['Hóa đơn','1C26TBD','00003402','Hóa đơn gốc','Dịch vụ thu phí điểm đỗ','','15/11/2026','25.000','Chưa phát hành','545.000','520.000','Bãi đỗ Times City',''],
+ ['Biên lai','BL26A','00451388','Hóa đơn gốc','Xe qua trạm kín','','18/11/2026','40.000','Đã phát hành','520.000','480.000','An Dân (Thạch Bàn)','Bắc Bình Định'],
 ];
-const opt=(id,arr)=>{const s=document.getElementById(id);[...new Set(arr.filter(Boolean))].forEach(v=>s.add(new Option(v)))};
-opt('fIn',D.map(r=>r[11]));opt('fOut',D.map(r=>r[12]));
-document.querySelectorAll('.fld select').forEach(s=>{const w=s.parentElement;const ph=s.options[0].text;s.addEventListener('change',()=>{w.classList.toggle('has',!!s.value);let lb=w.querySelector('.lb');if(s.value&&!lb&&ph!=='Tất cả'){lb=document.createElement('span');lb.className='lb';lb.textContent=ph;w.prepend(lb)}if(!s.value&&lb&&!w.classList.contains('new'))lb.remove()})});
+const STATIONS=['An Dân (Thạch Bàn)','An Sương - An Lạc','An Thới Trung','An Thuận Phát (Phước Tân)','Bắc Bình Định','Cầu Giẽ','Pháp Vân','Sân bay Nội Bài','Sân bay Tân Sơn Nhất','Bãi đỗ Times City','Bãi đỗ Vincom Bà Triệu'];
+const OPTS={
+ st:['Hóa đơn gốc','Hóa đơn thay thế','Hóa đơn điều chỉnh, thay thế','Hóa đơn bị thay thế','Hóa đơn bị xóa bỏ'],
+ type:['Xe qua trạm kín','Xe qua trạm mở','Vé tháng/quý','Đăng ký/ gia hạn SMS','Dịch vụ thu phí sân bay','Dịch vụ thu phí điểm đỗ'],
+ in:STATIONS,out:STATIONS,doc:['Hóa đơn','Biên lai']};
+const NEWOPT=['Dịch vụ thu phí sân bay','Dịch vụ thu phí điểm đỗ','Sân bay Nội Bài','Sân bay Tân Sơn Nhất','Bãi đỗ Times City','Bãi đỗ Vincom Bà Triệu'];
+const F={st:'',type:'',in:'',out:'',doc:''};
+function closeAll(ex){document.querySelectorAll('.sel.open').forEach(e=>{if(e!==ex)e.classList.remove('open')});if(ex!=='dp')document.getElementById('dp').classList.remove('open')}
+document.querySelectorAll('.sel').forEach(w=>{
+ const k=w.dataset.k,ph=w.dataset.ph;
+ w.innerHTML=`<span class="lb" style="display:none">${ph}</span><span class="val plc">${ph}</span><span class="caret"></span><div class="menu">${['<i></i>'].length?'':''}${OPTS[k].map(o=>`<div class="${NEWOPT.includes(o)?'nw':''}">${o}</div>`).join('')}</div>`;
+ const lb=w.querySelector('.lb'),val=w.querySelector('.val'),menu=w.querySelector('.menu');
+ const sync=()=>{const open=w.classList.contains('open');lb.style.display=(open||F[k])?'':'none';val.textContent=F[k]||(open?'':ph);val.classList.toggle('plc',!F[k]);menu.querySelectorAll('div').forEach(d=>d.classList.toggle('on',d.textContent===F[k]))};
+ w.addEventListener('click',e=>{if(e.target.parentElement===menu){F[k]=F[k]===e.target.textContent?'':e.target.textContent;w.classList.remove('open');sync();render();return}closeAll(w);w.classList.toggle('open');sync()});
+ w._sync=sync;sync();
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.sel')&&!e.target.closest('#wDate'))closeAll(null)});
+// date range picker
+let ds=new Date(2026,10,1),de=new Date(2026,10,30),view=new Date(2026,10,1),picking=false;
+const p2=n=>String(n).padStart(2,'0'),fd=d=>`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`;
+function drawDP(){
+ const y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate();
+ let h=`<div class="dph"><span>${fd(picking?ds:view)} ▾</span><span class="nv"><span data-n="-1">‹</span><span data-n="1">›</span></span></div><div class="dpg">${['CN','T2','T3','T4','T5','T6','T7'].map(x=>`<div class="wd">${x}</div>`).join('')}`;
+ if(first>=3)h+=`<div class="mn">THÁNG ${m+1}</div>`+'<div></div>'.repeat(first-3);else h+='<div></div>'.repeat(first);
+ for(let d=1;d<=nd;d++){const t=new Date(y,m,d);let c='d';if(+t===+ds)c+=' st';else if(de&&+t===+de)c+=' en';else if(de&&t>ds&&t<de)c+=' in';h+=`<div class="${c}" data-d="${d}">${d}</div>`}
+ h+=`</div><div class="dpf">${picking?'Chọn ngày kết thúc':'Chọn ngày bắt đầu'}</div>`;
+ document.getElementById('dp').innerHTML=h;
+ document.getElementById('dateTxt').textContent=`${fd(ds)} – ${de?fd(de):''}`;
+}
+document.getElementById('wDate').addEventListener('click',e=>{
+ const dp=document.getElementById('dp');e.stopPropagation();
+ const n=e.target.dataset.n,dd=e.target.dataset.d;
+ if(n){view=new Date(view.getFullYear(),view.getMonth()+(+n),1);drawDP();return}
+ if(dd){const t=new Date(view.getFullYear(),view.getMonth(),+dd);if(!picking){ds=t;de=null;picking=true}else{if(t<ds){de=ds;ds=t}else de=t;picking=false;drawDP();dp.classList.remove('open');render();return}drawDP();return}
+ if(e.target.closest('#dp'))return;
+ closeAll('dp');dp.classList.toggle('open');drawDP();
+});
+drawDP();
+const pd=s=>{const[a,b,c]=s.split('/');return new Date(+c,b-1,+a)};
 function render(){
  const v=id=>document.getElementById(id).value.trim().toLowerCase();
- const rows=D.filter(r=>(!v('fNo')||r[2].includes(v('fNo')))&&(!v('fDoc')||r[0].toLowerCase()==v('fDoc'))&&(!v('fSt')||r[8].toLowerCase()==v('fSt'))&&(!v('fType')||r[4].toLowerCase()==v('fType'))&&(!v('fIn')||r[11].toLowerCase()==v('fIn'))&&(!v('fOut')||r[12].toLowerCase()==v('fOut')));
+ const rows=D.filter(r=>{const t=pd(r[6]);return t>=ds&&(!de||t<=de)&&(!v('fNo')||r[2].includes(v('fNo')))&&(!F.doc||r[0]==F.doc)&&(!F.st||r[3]==F.st)&&(!F.type||r[4]==F.type)&&(!F.in||r[11]==F.in)&&(!F.out||r[12]==F.out)});
  document.getElementById('cnt').textContent=`(${rows.length})`;
  document.getElementById('pgi').textContent=rows.length?`1 - ${rows.length} của ${rows.length}`:'0 của 0';
  document.getElementById('tb').innerHTML=rows.length?rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td class="n">${r[7]}</td><td>${r[8]}</td><td class="n">${r[9]}</td><td class="n">${r[10]}</td><td>${[r[11],r[12]].filter(Boolean).join(' - ')}</td><td><span class="eye" title="Xem"></span><span class="dl" title="Tải">⤓</span></td></tr>`).join(''):'<tr><td colspan="14" class="empty">Không tìm thấy bản ghi</td></tr>';
